@@ -8,6 +8,7 @@ public class GameModel {
     private static final int SNAKE_LENGTH = 8;
 
     private final Random random;
+    private final SpeedController speed = new SpeedController();
     private Field field;
     private Snake snake;
 
@@ -45,6 +46,10 @@ public class GameModel {
 
     public Field getField() {
         return field;
+    }
+
+    public SpeedController getSpeed() {
+        return speed;
     }
 
     private Snake createSnake() {
