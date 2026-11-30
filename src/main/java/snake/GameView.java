@@ -11,7 +11,9 @@ import java.util.stream.IntStream;
  * Отрисовка змейки на полотне JavaFX.
  */
 public class GameView {
-    /** Размер одной клетки в пикселях. */
+    /**
+     * Размер одной клетки в пикселях.
+     */
     public static final int CELL = 20;
 
     private static final Color BACKGROUND = Color.BLACK;

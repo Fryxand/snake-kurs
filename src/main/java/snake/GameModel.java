@@ -9,7 +9,9 @@ import java.util.Random;
  * Модель игры: поле, змейка и скорость. Не зависит от графической библиотеки.
  */
 public class GameModel {
-    /** Минимальное число клеток по каждой стороне поля. */
+    /**
+     * Минимальное число клеток по каждой стороне поля.
+     */
     public static final int MIN_CELLS = 16;
 
     private static final Logger LOG = LogManager.getLogger(GameModel.class);
