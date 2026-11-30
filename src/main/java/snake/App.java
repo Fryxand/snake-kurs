@@ -14,8 +14,14 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
+/**
+ * Графический интерфейс на JavaFX: поле со змейкой и панель управления скоростью.
+ */
 public class App extends Application {
+    private static final Logger LOG = LogManager.getLogger(App.class);
     private static final String TITLE = "Змейка: отражение от границ";
     private static final int INITIAL_COLS = 40;
     private static final int INITIAL_ROWS = 28;
@@ -28,7 +34,13 @@ public class App extends Application {
     private final GameModel model = new GameModel(INITIAL_COLS, INITIAL_ROWS);
     private final GameView view = new GameView();
     private final Label speedLabel = new Label();
+    private AnimationTimer timer;
 
+    /**
+     * Строит окно и запускает игровой цикл.
+     *
+     * @param stage главное окно приложения
+     */
     @Override
     public void start(Stage stage) {
         BorderPane root = new BorderPane();
@@ -42,6 +54,7 @@ public class App extends Application {
         stage.setScene(scene);
         stage.show();
         startLoop();
+        LOG.info("Окно открыто");
     }
 
     private HBox createToolbar() {
@@ -97,20 +110,31 @@ public class App extends Application {
     private void updateSpeedLabel() {
         SpeedController speed = model.getSpeed();
         speedLabel.setText("Скорость: " + speed.level() + " из " + speed.maxLevel());
+        LOG.debug("Скорость: уровень {}, задержка {} мс", speed.level(), speed.getDelayMs());
     }
 
     private void startLoop() {
-        new AnimationTimer() {
+        timer = new AnimationTimer() {
             private long lastStep;
 
             @Override
             public void handle(long now) {
                 if (now - lastStep >= model.getSpeed().getDelayMs() * NANOS_PER_MS) {
                     lastStep = now;
-                    model.tick();
-                    view.draw(model.getSnake());
+                    step();
                 }
             }
-        }.start();
+        };
+        timer.start();
+    }
+
+    private void step() {
+        try {
+            model.tick();
+            view.draw(model.getSnake());
+        } catch (RuntimeException e) {
+            LOG.error("Ошибка шага игры, анимация остановлена", e);
+            timer.stop();
+        }
     }
 }

@@ -7,7 +7,11 @@ import javafx.scene.paint.Color;
 import java.util.List;
 import java.util.stream.IntStream;
 
+/**
+ * Отрисовка змейки на полотне JavaFX.
+ */
 public class GameView {
+    /** Размер одной клетки в пикселях. */
     public static final int CELL = 20;
 
     private static final Color BACKGROUND = Color.BLACK;
@@ -17,10 +21,20 @@ public class GameView {
 
     private final Canvas canvas = new Canvas();
 
+    /**
+     * Возвращает полотно, на котором рисуется змейка.
+     *
+     * @return полотно
+     */
     public Canvas getCanvas() {
         return canvas;
     }
 
+    /**
+     * Перерисовывает фон и змейку.
+     *
+     * @param snake змейка для отрисовки
+     */
     public void draw(Snake snake) {
         GraphicsContext gc = canvas.getGraphicsContext2D();
         clear(gc);
