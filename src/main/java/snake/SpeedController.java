@@ -81,6 +81,7 @@ public class SpeedController {
         return (MAX_DELAY_MS - MIN_DELAY_MS) / STEP_MS + 1;
     }
 
+    /** Не даёт задержке выйти за минимум и максимум. */
     private static int clamp(int value) {
         return Math.max(MIN_DELAY_MS, Math.min(MAX_DELAY_MS, value));
     }

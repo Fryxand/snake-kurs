@@ -43,17 +43,20 @@ public class GameView {
         drawSnake(gc, snake);
     }
 
+    /** Закрашивает всё поле чёрным. */
     private void clear(GraphicsContext gc) {
         gc.setFill(BACKGROUND);
         gc.fillRect(0, 0, canvas.getWidth(), canvas.getHeight());
     }
 
+    /** Рисует змейку по клеткам, голова светлее тела. */
     private void drawSnake(GraphicsContext gc, Snake snake) {
         List<Cell> segments = snake.getSegments();
         IntStream.range(0, segments.size())
                 .forEach(i -> drawCell(gc, segments.get(i), i == 0 ? HEAD : BODY));
     }
 
+    /** Рисует одну клетку закруглённым квадратом. */
     private void drawCell(GraphicsContext gc, Cell cell, Color color) {
         gc.setFill(color);
         gc.fillRoundRect(cell.x() * CELL + 1, cell.y() * CELL + 1, CELL - 2, CELL - 2, ARC, ARC);

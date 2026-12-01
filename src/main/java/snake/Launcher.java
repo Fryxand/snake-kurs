@@ -11,6 +11,7 @@ import org.apache.logging.log4j.Logger;
 public final class Launcher {
     private static final Logger LOG = LogManager.getLogger(Launcher.class);
 
+    /** Объект создавать не нужно, здесь только main. */
     private Launcher() {
     }
 

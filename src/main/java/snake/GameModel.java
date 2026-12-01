@@ -110,6 +110,7 @@ public class GameModel {
         return speed;
     }
 
+    /** Ставит змейку в центр поля, направление выбирается случайно по диагонали. */
     private Snake createSnake() {
         return new Snake(field.center(), SNAKE_LENGTH, Direction.randomDiagonal(random));
     }

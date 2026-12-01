@@ -57,6 +57,7 @@ public class App extends Application {
         LOG.info("Окно открыто");
     }
 
+    /** Верхняя панель: кнопки скорости и надпись с уровнем. */
     private HBox createToolbar() {
         Button slower = createSpeedButton("Медленнее", () -> model.getSpeed().slower());
         Button faster = createSpeedButton("Быстрее", () -> model.getSpeed().faster());
@@ -68,6 +69,7 @@ public class App extends Application {
         return bar;
     }
 
+    /** Делает кнопку: нажали, выполнилось действие, надпись обновилась. */
     private Button createSpeedButton(String text, Runnable action) {
         Button button = new Button(text);
         button.setFocusTraversable(false);
@@ -78,6 +80,7 @@ public class App extends Application {
         return button;
     }
 
+    /** Панель с полотном, оно растягивается вместе с окном. */
     private Pane createCanvasPane() {
         Canvas canvas = view.getCanvas();
         Pane pane = new Pane(canvas);
@@ -89,12 +92,14 @@ public class App extends Application {
         return pane;
     }
 
+    /** Окно поменяло размер: говорим модели новый размер в клетках и рисуем заново. */
     private void onCanvasResized() {
         Canvas canvas = view.getCanvas();
         model.resize((int) (canvas.getWidth() / GameView.CELL), (int) (canvas.getHeight() / GameView.CELL));
         view.draw(model.getSnake());
     }
 
+    /** Стрелка вверх ускоряет змейку, стрелка вниз замедляет. */
     private void onKeyPressed(KeyEvent event) {
         if (event.getCode() == KeyCode.UP) {
             model.getSpeed().faster();
@@ -107,12 +112,14 @@ public class App extends Application {
         updateSpeedLabel();
     }
 
+    /** Меняет надпись со скоростью и пишет в лог. */
     private void updateSpeedLabel() {
         SpeedController speed = model.getSpeed();
         speedLabel.setText("Скорость: " + speed.level() + " из " + speed.maxLevel());
         LOG.debug("Скорость: уровень {}, задержка {} мс", speed.level(), speed.getDelayMs());
     }
 
+    /** Запускает таймер, по нему змейка делает шаги с нужной задержкой. */
     private void startLoop() {
         timer = new AnimationTimer() {
             private long lastStep;
@@ -128,6 +135,7 @@ public class App extends Application {
         timer.start();
     }
 
+    /** Один шаг змейки и перерисовка. Если ошибка, пишем в лог и стопаем таймер. */
     private void step() {
         try {
             model.tick();
